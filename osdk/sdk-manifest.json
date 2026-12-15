@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-yobel-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiYobel",
+  "ontologySha256": "f524ce3164f887ca8e53d8019cc07ac6287dbf6229f8631d877cab03c32e785e",
+  "ontologyMetadataSha256": "6f9b6277582179dcc3c1c774f0d898d205087fd73dbd18da14c895371eec692c",
+  "sdkTreeSha256": "03249ee9061ae98eff89506a986440c34cfce24138fdb359ecda8f61ee56fc6e",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "65b6f66a5729a63df1dce3f4d05df13114ac8dcf58af39b2c5a24531e07c83e8"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "05d8a8aa31d97da8226621bca560dcfc1f912206f5c6c239e47f317da45fc42b"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "fd7385358cc18480242a2c6cd6ce2c7d5c62765092ec28693731d5a19d4489d1"
+    },
+    {
+      "path": "sdk/ontology/actions/declareRite.ts",
+      "sha256": "ac76be433b4b0d1de6421acc0345fdc9088ba7137cca9dcb33f32dfc30d7f541"
+    },
+    {
+      "path": "sdk/ontology/actions/enrollCreditor.ts",
+      "sha256": "a57bb3e04dcc37bac7bd384bb69662f4559faf787f6b10eafeaf9bdb4da5cabf"
+    },
+    {
+      "path": "sdk/ontology/actions/enrollDebtor.ts",
+      "sha256": "e30e331ff662bb1ae7c9ee2bce2cd5ec23d3bcab357e5ea3ed7593f87cb16cbf"
+    },
+    {
+      "path": "sdk/ontology/actions/ratifyRite.ts",
+      "sha256": "edb2fbbdfbb99c9602f51b3a1bc65bdb0672607f65b173a77ed8a1265886cd19"
+    },
+    {
+      "path": "sdk/ontology/actions/settleRelease.ts",
+      "sha256": "2ce5e313adde7e0795064d0a8487709ac43517142eefc5b7fc925c496a44a5e0"
+    },
+    {
+      "path": "sdk/ontology/actions/witnessSettlement.ts",
+      "sha256": "760635e6bf6021821d3963aeb930773480d771012576a7b491ffabd8066eaa39"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "4ea80e9622bbf7f4a8b24ebff8b7544b9b83276b6a2096a38ed1f74bbf1d9742"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "f04d6e1274453f398ea130fa837794ca9b55b2d0cdcb368f15658bd3d2177b15"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditWitness.ts",
+      "sha256": "c84c28c9b6b531aa1b3bfdd990a3df99f5ffa84ebd1fca37152da3d9d57be42c"
+    },
+    {
+      "path": "sdk/ontology/objects/CouncilRatification.ts",
+      "sha256": "3314a6bf1d1636d91bb78bef2da86a675080a19ea05bd713c728b6eceefaa99e"
+    },
+    {
+      "path": "sdk/ontology/objects/CreditorEnrollment.ts",
+      "sha256": "dd46b446820e5b2ccd993575dd562d934b3ddcc9b31d4ef0c1616263e6ea036b"
+    },
+    {
+      "path": "sdk/ontology/objects/DebtorEnrollment.ts",
+      "sha256": "fb335fc53daf4f36f165d16af62d175c8c617c1b9f89bba04ab73a3467d76c99"
+    },
+    {
+      "path": "sdk/ontology/objects/ReleaseSettlement.ts",
+      "sha256": "8a912eed94c5fdab5c6da80df781bb724f32c5cf20b1fe312648c129da0f7ca6"
+    },
+    {
+      "path": "sdk/ontology/objects/RiteDeclaration.ts",
+      "sha256": "2ca0e7f06be39039ec5c37a87a2354dda801025c6267083dbb3267bc8dabc0f9"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

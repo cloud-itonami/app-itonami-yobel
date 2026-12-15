@@ -1,0 +1,264 @@
+import type { PropertyDef as $PropertyDef } from '@osdk/client';
+import { $osdkMetadata } from '../../OntologyMetadata.js';
+import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { RiteDeclaration } from './RiteDeclaration.js';
+import type {
+  PropertyKeys as $PropertyKeys,
+  ObjectTypeDefinition as $ObjectTypeDefinition,
+  ObjectMetadata as $ObjectMetadata,
+} from '@osdk/client';
+import type {
+  ObjectSet as $ObjectSet,
+  Osdk as $Osdk,
+  OsdkObject as $OsdkObject,
+  PropertyValueWireToClient as $PropType,
+  SingleLinkAccessor as $SingleLinkAccessor,
+} from '@osdk/client';
+
+export namespace CreditorEnrollment {
+  export type PropertyKeys =
+    | 'consentSignature'
+    | 'consentSignedAt'
+    | 'createdAt'
+    | 'creditorAddress'
+    | 'creditorEnrollmentId'
+    | 'egressPermitted'
+    | 'eligibleByRiteType'
+    | 'erc725IdentityHash'
+    | 'executionMode'
+    | 'governanceStatus'
+    | 'riteId'
+    | 'updatedAt'
+    | 'validationDigest';
+
+  export interface Links {
+    readonly riteDeclaration: $SingleLinkAccessor<RiteDeclaration>;
+  }
+
+  export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConsentSignature'
+     */
+    readonly consentSignature: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConsentSignedAt'
+     */
+    readonly consentSignedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreditorAddress'
+     */
+    readonly creditorAddress: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreditorEnrollmentId'
+     */
+    readonly creditorEnrollmentId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'EgressPermitted'
+     */
+    readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EligibleByRiteType'
+     */
+    readonly eligibleByRiteType: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Erc725IdentityHash'
+     */
+    readonly erc725IdentityHash: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExecutionMode'
+     */
+    readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RiteId'
+     */
+    readonly riteId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
+  }
+  export type StrictProps = Props;
+
+  export interface ObjectSet extends $ObjectSet<CreditorEnrollment, CreditorEnrollment.ObjectSet> {}
+
+  export type OsdkInstance<
+    OPTIONS extends never | '$rid' = never,
+    K extends keyof CreditorEnrollment.Props = keyof CreditorEnrollment.Props,
+  > = $Osdk.Instance<CreditorEnrollment, OPTIONS, K>;
+
+  /** @deprecated use OsdkInstance */
+  export type OsdkObject<
+    OPTIONS extends never | '$rid' = never,
+    K extends keyof CreditorEnrollment.Props = keyof CreditorEnrollment.Props,
+  > = OsdkInstance<OPTIONS, K>;
+}
+
+export interface CreditorEnrollment extends $ObjectTypeDefinition {
+  osdkMetadata: typeof $osdkMetadata;
+  type: 'object';
+  apiName: 'CreditorEnrollment';
+  primaryKeyApiName: 'creditorEnrollmentId';
+  primaryKeyType: 'string';
+  __DefinitionMetadata?: {
+    objectSet: CreditorEnrollment.ObjectSet;
+    props: CreditorEnrollment.Props;
+    linksType: CreditorEnrollment.Links;
+    strictProps: CreditorEnrollment.StrictProps;
+    requiredProps: 'creditorEnrollmentId';
+    apiName: 'CreditorEnrollment';
+    description: 'An enrollment record for a creditor consenting to debt release, with signed attestation and jurisdictional eligibility.';
+    displayName: 'Creditor Enrollment';
+    icon: {
+      type: 'blueprint';
+      color: '#2D72D2';
+      name: 'cube';
+    };
+    implements: [];
+    interfaceMap: {
+      DomainGovernedArtifact: {};
+    };
+    inverseInterfaceMap: {
+      DomainGovernedArtifact: {};
+    };
+    links: {
+      riteDeclaration: $ObjectMetadata.Link<RiteDeclaration, false>;
+    };
+    pluralDisplayName: '';
+    primaryKeyApiName: 'creditorEnrollmentId';
+    primaryKeyType: 'string';
+    properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConsentSignature'
+       */
+      consentSignature: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConsentSignedAt'
+       */
+      consentSignedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreditorAddress'
+       */
+      creditorAddress: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreditorEnrollmentId'
+       */
+      creditorEnrollmentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EgressPermitted'
+       */
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EligibleByRiteType'
+       */
+      eligibleByRiteType: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Erc725IdentityHash'
+       */
+      erc725IdentityHash: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExecutionMode'
+       */
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RiteId'
+       */
+      riteId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+    };
+    rid: 'ri.CreditorEnrollment';
+    status: 'ACTIVE';
+    titleProperty: 'creditorEnrollmentId';
+    type: 'object';
+    visibility: undefined;
+  };
+}
+
+export const CreditorEnrollment = {
+  type: 'object',
+  apiName: 'CreditorEnrollment',
+  osdkMetadata: $osdkMetadata,
+  primaryKeyApiName: 'creditorEnrollmentId',
+  primaryKeyType: 'string',
+  internalDoNotUseMetadata: {
+    rid: 'ri.CreditorEnrollment',
+  },
+} satisfies CreditorEnrollment & { internalDoNotUseMetadata: { rid: string } } as CreditorEnrollment;
