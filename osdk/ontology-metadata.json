@@ -1,0 +1,2397 @@
+{
+  "actionTypes": {
+    "declare-rite": {
+      "apiName": "declare-rite",
+      "description": "Initiate a new Shmita or Jubilee debt-release rite declaration with jurisdictional parameters.",
+      "displayName": "Declare Rite",
+      "operations": [
+        {
+          "objectTypeApiName": "RiteDeclaration",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "declaredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DeclaredAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "jurisdictionCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "JurisdictionCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "ratificationThresholdMet": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "RatificationThresholdMet",
+          "required": false,
+          "typeClasses": []
+        },
+        "ratified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Ratified",
+          "required": false,
+          "typeClasses": []
+        },
+        "riteId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RiteId",
+          "required": true,
+          "typeClasses": []
+        },
+        "riteType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RiteType",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.declare-rite",
+      "status": "ACTIVE"
+    },
+    "enroll-creditor": {
+      "apiName": "enroll-creditor",
+      "description": "Register a creditor with signed consent for debt release under the declared rite.",
+      "displayName": "Enroll Creditor",
+      "operations": [
+        {
+          "objectTypeApiName": "CreditorEnrollment",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "consentSignature": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConsentSignature",
+          "required": true,
+          "typeClasses": []
+        },
+        "consentSignedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ConsentSignedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "creditorAddress": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CreditorAddress",
+          "required": true,
+          "typeClasses": []
+        },
+        "creditorEnrollmentId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CreditorEnrollmentId",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "eligibleByRiteType": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EligibleByRiteType",
+          "required": false,
+          "typeClasses": []
+        },
+        "erc725IdentityHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Erc725IdentityHash",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "riteId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RiteId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.enroll-creditor",
+      "status": "ACTIVE"
+    },
+    "enroll-debtor": {
+      "apiName": "enroll-debtor",
+      "description": "Register a debtor for participation in a declared rite with EIP-712 consent signing.",
+      "displayName": "Enroll Debtor",
+      "operations": [
+        {
+          "objectTypeApiName": "DebtorEnrollment",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "consentSigned": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ConsentSigned",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "debtorAddress": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DebtorAddress",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "enrolledAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EnrolledAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "enrollmentId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EnrollmentId",
+          "required": true,
+          "typeClasses": []
+        },
+        "erc725IdentityHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Erc725IdentityHash",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "outstandingPrincipal": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "OutstandingPrincipal",
+          "required": true,
+          "typeClasses": []
+        },
+        "riteId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RiteId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.enroll-debtor",
+      "status": "ACTIVE"
+    },
+    "ratify-rite": {
+      "apiName": "ratify-rite",
+      "description": "Record Council ratification of a rite declaration, evaluating threshold and tax warnings.",
+      "displayName": "Ratify Rite",
+      "operations": [
+        {
+          "objectTypeApiName": "CouncilRatification",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ratificationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RatificationId",
+          "required": true,
+          "typeClasses": []
+        },
+        "ratifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RatifiedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ratifyingMembers": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RatifyingMembers",
+          "required": true,
+          "typeClasses": []
+        },
+        "requiredThreshold": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RequiredThreshold",
+          "required": true,
+          "typeClasses": []
+        },
+        "riteId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RiteId",
+          "required": true,
+          "typeClasses": []
+        },
+        "taxWarningIssued": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "TaxWarningIssued",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.ratify-rite",
+      "status": "ACTIVE"
+    },
+    "settle-release": {
+      "apiName": "settle-release",
+      "description": "Execute a debt-release settlement enforcing the one-way principal-reduction invariant.",
+      "displayName": "Settle Release",
+      "operations": [
+        {
+          "objectTypeApiName": "ReleaseSettlement",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "creditorEnrollmentId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CreditorEnrollmentId",
+          "required": true,
+          "typeClasses": []
+        },
+        "debtorEnrollmentId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DebtorEnrollmentId",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "enrollmentId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EnrollmentId",
+          "required": false,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "onChainTxHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OnChainTxHash",
+          "required": false,
+          "typeClasses": []
+        },
+        "principalReduced": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "PrincipalReduced",
+          "required": false,
+          "typeClasses": []
+        },
+        "riteId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RiteId",
+          "required": true,
+          "typeClasses": []
+        },
+        "settledAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SettledAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "settlementId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SettlementId",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.settle-release",
+      "status": "ACTIVE"
+    },
+    "witness-settlement": {
+      "apiName": "witness-settlement",
+      "description": "Record an immutable audit attestation for a completed release settlement.",
+      "displayName": "Witness Settlement",
+      "operations": [
+        {
+          "objectTypeApiName": "AuditWitness",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "attestationSignature": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AttestationSignature",
+          "required": true,
+          "typeClasses": []
+        },
+        "attestedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AttestedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "compliant": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Compliant",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "settlementId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SettlementId",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "witnessAddress": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "WitnessAddress",
+          "required": true,
+          "typeClasses": []
+        },
+        "witnessId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "WitnessId",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.witness-settlement",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "DomainGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "DomainGovernedArtifact",
+      "description": "Common governed interface for cloud-itonami/app-itonami-yobel under ADR-2608130100 and ADR-0093.",
+      "displayName": "DomainGovernedArtifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.DomainGovernedArtifact"
+    }
+  },
+  "objectTypes": {
+    "AuditWitness": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "releaseSettlement",
+          "cardinality": "ONE",
+          "displayName": "releaseSettlement",
+          "foreignKeyPropertyApiName": "settlementId",
+          "linkTypeRid": "ri.ReleaseSettlement.release-settlement-has-audit-witness.AuditWitness",
+          "objectTypeApiName": "ReleaseSettlement",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "AuditWitness",
+        "datasources": [],
+        "description": "An immutable audit witness record attesting to the correctness and governance compliance of a release settlement.",
+        "displayName": "Audit Witness",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "witnessId",
+        "properties": {
+          "attestationSignature": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AttestationSignature",
+            "rid": "ri.AuditWitness.attestationSignature",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "attestedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AttestedAt",
+            "rid": "ri.AuditWitness.attestedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "compliant": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Compliant",
+            "rid": "ri.AuditWitness.compliant",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.AuditWitness.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.AuditWitness.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.AuditWitness.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.AuditWitness.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "settlementId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SettlementId",
+            "rid": "ri.AuditWitness.settlementId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.AuditWitness.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.AuditWitness.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "witnessAddress": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "WitnessAddress",
+            "rid": "ri.AuditWitness.witnessAddress",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "witnessId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "WitnessId",
+            "rid": "ri.AuditWitness.witnessId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.AuditWitness",
+        "status": "ACTIVE",
+        "titleProperty": "witnessId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "CouncilRatification": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "riteDeclaration",
+          "cardinality": "ONE",
+          "displayName": "riteDeclaration",
+          "foreignKeyPropertyApiName": "riteId",
+          "linkTypeRid": "ri.RiteDeclaration.rite-declaration-has-council-ratification.CouncilRatification",
+          "objectTypeApiName": "RiteDeclaration",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "CouncilRatification",
+        "datasources": [],
+        "description": "A governance record capturing Council ratification of a rite declaration, including threshold evaluation and jurisdictional tax warnings.",
+        "displayName": "Council Ratification",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "ratificationId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.CouncilRatification.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.CouncilRatification.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.CouncilRatification.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.CouncilRatification.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ratificationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RatificationId",
+            "rid": "ri.CouncilRatification.ratificationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ratifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RatifiedAt",
+            "rid": "ri.CouncilRatification.ratifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ratifyingMembers": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RatifyingMembers",
+            "rid": "ri.CouncilRatification.ratifyingMembers",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requiredThreshold": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RequiredThreshold",
+            "rid": "ri.CouncilRatification.requiredThreshold",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "riteId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RiteId",
+            "rid": "ri.CouncilRatification.riteId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "taxWarningIssued": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "TaxWarningIssued",
+            "rid": "ri.CouncilRatification.taxWarningIssued",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.CouncilRatification.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.CouncilRatification.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.CouncilRatification",
+        "status": "ACTIVE",
+        "titleProperty": "ratificationId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "CreditorEnrollment": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "riteDeclaration",
+          "cardinality": "ONE",
+          "displayName": "riteDeclaration",
+          "foreignKeyPropertyApiName": "riteId",
+          "linkTypeRid": "ri.RiteDeclaration.rite-has-creditor-enrollment.CreditorEnrollment",
+          "objectTypeApiName": "RiteDeclaration",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "CreditorEnrollment",
+        "datasources": [],
+        "description": "An enrollment record for a creditor consenting to debt release, with signed attestation and jurisdictional eligibility.",
+        "displayName": "Creditor Enrollment",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "creditorEnrollmentId",
+        "properties": {
+          "consentSignature": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConsentSignature",
+            "rid": "ri.CreditorEnrollment.consentSignature",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "consentSignedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ConsentSignedAt",
+            "rid": "ri.CreditorEnrollment.consentSignedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.CreditorEnrollment.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "creditorAddress": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CreditorAddress",
+            "rid": "ri.CreditorEnrollment.creditorAddress",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "creditorEnrollmentId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CreditorEnrollmentId",
+            "rid": "ri.CreditorEnrollment.creditorEnrollmentId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.CreditorEnrollment.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "eligibleByRiteType": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EligibleByRiteType",
+            "rid": "ri.CreditorEnrollment.eligibleByRiteType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "erc725IdentityHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Erc725IdentityHash",
+            "rid": "ri.CreditorEnrollment.erc725IdentityHash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.CreditorEnrollment.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.CreditorEnrollment.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "riteId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RiteId",
+            "rid": "ri.CreditorEnrollment.riteId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.CreditorEnrollment.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.CreditorEnrollment.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.CreditorEnrollment",
+        "status": "ACTIVE",
+        "titleProperty": "creditorEnrollmentId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "DebtorEnrollment": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "riteDeclaration",
+          "cardinality": "ONE",
+          "displayName": "riteDeclaration",
+          "foreignKeyPropertyApiName": "riteId",
+          "linkTypeRid": "ri.RiteDeclaration.rite-has-debtor-enrollment.DebtorEnrollment",
+          "objectTypeApiName": "RiteDeclaration",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "releaseSettlements",
+          "cardinality": "MANY",
+          "displayName": "releaseSettlements",
+          "linkTypeRid": "ri.DebtorEnrollment.debtor-enrollment-has-release-settlement.ReleaseSettlement",
+          "objectTypeApiName": "ReleaseSettlement",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "DebtorEnrollment",
+        "datasources": [],
+        "description": "An enrollment record for a debtor participating in a debt-release rite, capturing identity and outstanding obligation state.",
+        "displayName": "Debtor Enrollment",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "enrollmentId",
+        "properties": {
+          "consentSigned": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ConsentSigned",
+            "rid": "ri.DebtorEnrollment.consentSigned",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.DebtorEnrollment.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "debtorAddress": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DebtorAddress",
+            "rid": "ri.DebtorEnrollment.debtorAddress",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.DebtorEnrollment.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "enrolledAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EnrolledAt",
+            "rid": "ri.DebtorEnrollment.enrolledAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "enrollmentId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EnrollmentId",
+            "rid": "ri.DebtorEnrollment.enrollmentId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "erc725IdentityHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Erc725IdentityHash",
+            "rid": "ri.DebtorEnrollment.erc725IdentityHash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.DebtorEnrollment.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.DebtorEnrollment.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "outstandingPrincipal": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "OutstandingPrincipal",
+            "rid": "ri.DebtorEnrollment.outstandingPrincipal",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "riteId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RiteId",
+            "rid": "ri.DebtorEnrollment.riteId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.DebtorEnrollment.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.DebtorEnrollment.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.DebtorEnrollment",
+        "status": "ACTIVE",
+        "titleProperty": "enrollmentId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ReleaseSettlement": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "debtorEnrollment",
+          "cardinality": "ONE",
+          "displayName": "debtorEnrollment",
+          "foreignKeyPropertyApiName": "enrollmentId",
+          "linkTypeRid": "ri.DebtorEnrollment.debtor-enrollment-has-release-settlement.ReleaseSettlement",
+          "objectTypeApiName": "DebtorEnrollment",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "auditWitnesses",
+          "cardinality": "MANY",
+          "displayName": "auditWitnesses",
+          "linkTypeRid": "ri.ReleaseSettlement.release-settlement-has-audit-witness.AuditWitness",
+          "objectTypeApiName": "AuditWitness",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ReleaseSettlement",
+        "datasources": [],
+        "description": "A settlement record capturing the outcome of a debt-release event, enforcing the one-way principal-reduction invariant.",
+        "displayName": "Release Settlement",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "settlementId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ReleaseSettlement.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "creditorEnrollmentId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CreditorEnrollmentId",
+            "rid": "ri.ReleaseSettlement.creditorEnrollmentId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "debtorEnrollmentId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DebtorEnrollmentId",
+            "rid": "ri.ReleaseSettlement.debtorEnrollmentId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ReleaseSettlement.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "enrollmentId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EnrollmentId",
+            "rid": "ri.ReleaseSettlement.enrollmentId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ReleaseSettlement.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ReleaseSettlement.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "onChainTxHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OnChainTxHash",
+            "rid": "ri.ReleaseSettlement.onChainTxHash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "principalReduced": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "PrincipalReduced",
+            "rid": "ri.ReleaseSettlement.principalReduced",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "riteId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RiteId",
+            "rid": "ri.ReleaseSettlement.riteId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "settledAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SettledAt",
+            "rid": "ri.ReleaseSettlement.settledAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "settlementId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SettlementId",
+            "rid": "ri.ReleaseSettlement.settlementId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ReleaseSettlement.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ReleaseSettlement.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ReleaseSettlement",
+        "status": "ACTIVE",
+        "titleProperty": "settlementId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "RiteDeclaration": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "debtorEnrollments",
+          "cardinality": "MANY",
+          "displayName": "debtorEnrollments",
+          "linkTypeRid": "ri.RiteDeclaration.rite-has-debtor-enrollment.DebtorEnrollment",
+          "objectTypeApiName": "DebtorEnrollment",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "creditorEnrollments",
+          "cardinality": "MANY",
+          "displayName": "creditorEnrollments",
+          "linkTypeRid": "ri.RiteDeclaration.rite-has-creditor-enrollment.CreditorEnrollment",
+          "objectTypeApiName": "CreditorEnrollment",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "ratifications",
+          "cardinality": "MANY",
+          "displayName": "ratifications",
+          "linkTypeRid": "ri.RiteDeclaration.rite-declaration-has-council-ratification.CouncilRatification",
+          "objectTypeApiName": "CouncilRatification",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "RiteDeclaration",
+        "datasources": [],
+        "description": "A formal declaration initiating a Shmita or Jubilee debt-release rite cycle, carrying jurisdictional and temporal parameters.",
+        "displayName": "Rite Declaration",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "riteId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.RiteDeclaration.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "declaredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DeclaredAt",
+            "rid": "ri.RiteDeclaration.declaredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.RiteDeclaration.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.RiteDeclaration.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.RiteDeclaration.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "jurisdictionCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "JurisdictionCode",
+            "rid": "ri.RiteDeclaration.jurisdictionCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ratificationThresholdMet": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "RatificationThresholdMet",
+            "rid": "ri.RiteDeclaration.ratificationThresholdMet",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ratified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Ratified",
+            "rid": "ri.RiteDeclaration.ratified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "riteId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RiteId",
+            "rid": "ri.RiteDeclaration.riteId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "riteType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RiteType",
+            "rid": "ri.RiteDeclaration.riteType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.RiteDeclaration.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.RiteDeclaration.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.RiteDeclaration",
+        "status": "ACTIVE",
+        "titleProperty": "riteId"
+      },
+      "sharedPropertyTypeMapping": {}
+    }
+  },
+  "ontology": {
+    "apiName": "cloudItonamiAppItonamiYobel",
+    "description": "Ontology for voluntary Shmita/Jubilee-style collective debt-release rites requiring signed creditor consent, Council ratification, and a one-way principal-reduction invariant.",
+    "displayName": "Yobel Collective Debt-Release Ontology",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-yobel-v1"
+  },
+  "queryTypes": {},
+  "sharedPropertyTypes": {
+    "egressPermitted": {
+      "apiName": "egressPermitted",
+      "dataType": {
+        "type": "boolean"
+      },
+      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+      "displayName": "Egress Permitted",
+      "rid": "ri.spt.egressPermitted",
+      "typeClasses": []
+    },
+    "executionMode": {
+      "apiName": "executionMode",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Palantir OSDK governed execution mode.",
+      "displayName": "Execution Mode",
+      "rid": "ri.spt.executionMode",
+      "typeClasses": []
+    },
+    "governanceStatus": {
+      "apiName": "governanceStatus",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Fail-closed OSDK governance state.",
+      "displayName": "Governance Status",
+      "rid": "ri.spt.governanceStatus",
+      "typeClasses": []
+    },
+    "validationDigest": {
+      "apiName": "validationDigest",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+      "displayName": "Validation Digest",
+      "rid": "ri.spt.validationDigest",
+      "typeClasses": []
+    }
+  },
+  "valueTypes": {}
+}
