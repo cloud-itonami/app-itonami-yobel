@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace enrollDebtor {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    consentSigned: {
-      displayName: 'ConsentSigned';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    consentSignature: {
+      displayName: 'ConsentSignature';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -25,6 +31,12 @@ export namespace enrollDebtor {
     };
     debtorAddress: {
       displayName: 'DebtorAddress';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    debtorEnrollmentId: {
+      displayName: 'DebtorEnrollmentId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -41,14 +53,8 @@ export namespace enrollDebtor {
       nullable: true;
       type: 'timestamp';
     };
-    enrollmentId: {
-      displayName: 'EnrollmentId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    erc725IdentityHash: {
-      displayName: 'Erc725IdentityHash';
+    erc725Identity: {
+      displayName: 'Erc725Identity';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -65,11 +71,23 @@ export namespace enrollDebtor {
       nullable: false;
       type: 'string';
     };
-    outstandingPrincipal: {
-      displayName: 'OutstandingPrincipal';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    principalAmount: {
+      displayName: 'PrincipalAmount';
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     riteId: {
       displayName: 'RiteId';
@@ -92,28 +110,34 @@ export namespace enrollDebtor {
   };
 
   /**
-   * Register a debtor for participation in a declared rite with EIP-712 consent signing.
+   * Registers a debtor for debt release under a declared rite, requiring EIP-712 signed consent and ERC-725 identity binding.
    */
   export interface Params {
-    readonly consentSigned?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly consentSignature?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly debtorAddress: ActionParam.PrimitiveType<'string'>;
 
+    readonly debtorEnrollmentId: ActionParam.PrimitiveType<'string'>;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly enrolledAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly enrollmentId: ActionParam.PrimitiveType<'string'>;
-
-    readonly erc725IdentityHash: ActionParam.PrimitiveType<'string'>;
+    readonly erc725Identity: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly outstandingPrincipal: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly principalAmount: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly riteId?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -125,7 +149,7 @@ export namespace enrollDebtor {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a debtor for participation in a declared rite with EIP-712 consent signing.
+     * Registers a debtor for debt release under a declared rite, requiring EIP-712 signed consent and ERC-725 identity binding.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: enrollDebtor.Params,
@@ -140,22 +164,25 @@ export namespace enrollDebtor {
 }
 
 /**
- * Register a debtor for participation in a declared rite with EIP-712 consent signing.
+ * Registers a debtor for debt release under a declared rite, requiring EIP-712 signed consent and ERC-725 identity binding.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [consentSigned]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [consentSignature]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} debtorAddress
+ * @param {ActionParam.PrimitiveType<"string">} debtorEnrollmentId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"timestamp">} [enrolledAt]
- * @param {ActionParam.PrimitiveType<"string">} enrollmentId
- * @param {ActionParam.PrimitiveType<"string">} erc725IdentityHash
+ * @param {ActionParam.PrimitiveType<"string">} erc725Identity
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} outstandingPrincipal
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} principalAmount
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} [riteId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace enrollDebtor {
 export interface enrollDebtor extends ActionDefinition<enrollDebtor.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'enrollDebtor';
-    description: 'Register a debtor for participation in a declared rite with EIP-712 consent signing.';
+    description: 'Registers a debtor for debt release under a declared rite, requiring EIP-712 signed consent and ERC-725 identity binding.';
     displayName: 'Enroll Debtor';
     modifiedEntities: {
       DebtorEnrollment: {

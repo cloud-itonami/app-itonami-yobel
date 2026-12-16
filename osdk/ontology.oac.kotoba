@@ -6,117 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-yobel")
   (:iri-base "https://itonami.cloud/ns/yobel-debt-release#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :yobel-debt-release/RiteDeclaration
     (:extends [:kotoba/Resource])
-    (:implements [:yobel-debt-release/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yobel-debt-release/riteId)
-    (:required [:yobel-debt-release/riteId :yobel-debt-release/riteType :yobel-debt-release/jurisdictionCode :yobel-debt-release/declaredAt :yobel-debt-release/ratified :yobel-debt-release/ratificationThresholdMet])
-    (:invariant "A rite must be ratified by Council before any debtor or creditor enrollment is accepted; ratification requires meeting the minimum threshold")
+    (:required [:yobel-debt-release/riteId :yobel-debt-release/riteType :yobel-debt-release/jurisdiction :yobel-debt-release/calendarYear :yobel-debt-release/declaredAt :yobel-debt-release/ratified])
+    (:invariant "A rite must transition through declaration -> ratification -> settlement in strict order; no settlement may exist without a prior ratificati")
     (:meaning "governed-state-machine"))
 
   (class :yobel-debt-release/DebtorEnrollment
     (:extends [:kotoba/Resource])
-    (:implements [:yobel-debt-release/DomainGovernedArtifact])
-    (:primary-key :yobel-debt-release/enrollmentId)
-    (:required [:yobel-debt-release/enrollmentId :yobel-debt-release/debtorAddress :yobel-debt-release/erc725IdentityHash :yobel-debt-release/outstandingPrincipal :yobel-debt-release/enrolledAt :yobel-debt-release/consentSigned :yobel-debt-release/riteId])
-    (:invariant "Principal can only be reduced, never increased; every ReleaseSettlement.principalReduced value must be >= 0 and the post-release outstanding")
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yobel-debt-release/debtorEnrollmentId)
+    (:required [:yobel-debt-release/debtorEnrollmentId :yobel-debt-release/debtorAddress :yobel-debt-release/erc725Identity :yobel-debt-release/principalAmount :yobel-debt-release/consentSignature :yobel-debt-release/enrolledAt :yobel-debt-release/riteId])
+    (:invariant "The reducedPrincipal on any ReleaseSettlement must be less than or equal to the principalAmount on the corresponding DebtorEnrollment; princ")
     (:meaning "domain-constraint"))
 
   (class :yobel-debt-release/CreditorEnrollment
     (:extends [:kotoba/Resource])
-    (:implements [:yobel-debt-release/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yobel-debt-release/creditorEnrollmentId)
-    (:required [:yobel-debt-release/creditorEnrollmentId :yobel-debt-release/creditorAddress :yobel-debt-release/erc725IdentityHash :yobel-debt-release/consentSignature :yobel-debt-release/consentSignedAt :yobel-debt-release/eligibleByRiteType :yobel-debt-release/riteId])
-    (:invariant "No creditor enrollment may participate in a settlement without a valid EIP-712 signed consent; no debtor enrollment may be settled without s")
-    (:meaning "access-control"))
-
-  (class :yobel-debt-release/ReleaseSettlement
-    (:extends [:kotoba/Resource])
-    (:implements [:yobel-debt-release/DomainGovernedArtifact])
-    (:primary-key :yobel-debt-release/settlementId)
-    (:required [:yobel-debt-release/settlementId :yobel-debt-release/riteId :yobel-debt-release/debtorEnrollmentId :yobel-debt-release/creditorEnrollmentId :yobel-debt-release/principalReduced :yobel-debt-release/settledAt :yobel-debt-release/onChainTxHash :yobel-debt-release/enrollmentId])
-    (:invariant "Eligibility is determined by rite type and jurisdiction code per eligibility-by-rite-type; tax warnings must be issued per tax-warning-by-ju")
-    (:meaning "eligibility-rule"))
-
-  (class :yobel-debt-release/AuditWitness
-    (:extends [:kotoba/Resource])
-    (:implements [:yobel-debt-release/DomainGovernedArtifact])
-    (:primary-key :yobel-debt-release/witnessId)
-    (:required [:yobel-debt-release/witnessId :yobel-debt-release/settlementId :yobel-debt-release/witnessAddress :yobel-debt-release/attestationSignature :yobel-debt-release/attestedAt :yobel-debt-release/compliant])
-    (:invariant "Every ReleaseSettlement must have at least one AuditWitness with a compliant=true attestation before the settlement is considered final.")
-    (:meaning "integrity-witness"))
+    (:required [:yobel-debt-release/creditorEnrollmentId :yobel-debt-release/creditorAddress :yobel-debt-release/erc725Identity :yobel-debt-release/consentSignature :yobel-debt-release/enrolledAt :yobel-debt-release/consentWithdrawn :yobel-debt-release/riteId])
+    (:invariant "No ReleaseSettlement may be created unless both the debtor and all associated creditors have valid, non-withdrawn consent signatures.")
+    (:meaning "admission-control"))
 
   (class :yobel-debt-release/CouncilRatification
     (:extends [:kotoba/Resource])
-    (:implements [:yobel-debt-release/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yobel-debt-release/ratificationId)
-    (:required [:yobel-debt-release/ratificationId :yobel-debt-release/riteId :yobel-debt-release/ratifyingMembers :yobel-debt-release/requiredThreshold :yobel-debt-release/taxWarningIssued :yobel-debt-release/ratifiedAt])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A governance record capturing Council ratification of a rite declaration, including threshold evaluation and jurisdictional tax warnings."))
+    (:required [:yobel-debt-release/ratificationId :yobel-debt-release/ritesCount :yobel-debt-release/thresholdMet :yobel-debt-release/ratifiedAt :yobel-debt-release/ratifyingMembers :yobel-debt-release/riteId])
+    (:invariant "EgressPermitted must be false in dry-run execution mode; live execution requires explicit Green-Cross ADR-2608130100 authorization.")
+    (:meaning "security-boundary"))
 
-  (relation :yobel-debt-release/riteHasDebtorEnrollment
+  (class :yobel-debt-release/ReleaseSettlement
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yobel-debt-release/settlementId)
+    (:required [:yobel-debt-release/settlementId :yobel-debt-release/reducedPrincipal :yobel-debt-release/registryTxHash :yobel-debt-release/settledAt :yobel-debt-release/irreversible :yobel-debt-release/debtorEnrollmentId])
+    (:invariant "A CouncilRatification is valid only if ratifyingMembers meets or exceeds the minimum threshold defined in docs/decisions/council-ratificatio")
+    (:meaning "governance-rule"))
+
+  (class :yobel-debt-release/AuditWitness
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yobel-debt-release/witnessId)
+    (:required [:yobel-debt-release/witnessId :yobel-debt-release/witnessedAt :yobel-debt-release/statusLabel :yobel-debt-release/domainRef :yobel-debt-release/settlementId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit witness record attesting to the integrity of a rite lifecycle, capturing validation digests and execution-mode posture."))
+
+  (relation :yobel-debt-release/ritesCoverDebtors
     (:from :yobel-debt-release/RiteDeclaration)
     (:to :yobel-debt-release/DebtorEnrollment)
     (:foreign-key :yobel-debt-release/riteId))
 
-  (relation :yobel-debt-release/riteHasCreditorEnrollment
+  (relation :yobel-debt-release/ritesCoverCreditors
     (:from :yobel-debt-release/RiteDeclaration)
     (:to :yobel-debt-release/CreditorEnrollment)
     (:foreign-key :yobel-debt-release/riteId))
 
-  (relation :yobel-debt-release/debtorEnrollmentHasReleaseSettlement
+  (relation :yobel-debt-release/ritesRatifiedBy
+    (:from :yobel-debt-release/RiteDeclaration)
+    (:to :yobel-debt-release/CouncilRatification)
+    (:foreign-key :yobel-debt-release/riteId))
+
+  (relation :yobel-debt-release/debtorSettledBy
     (:from :yobel-debt-release/DebtorEnrollment)
     (:to :yobel-debt-release/ReleaseSettlement)
-    (:foreign-key :yobel-debt-release/enrollmentId))
+    (:foreign-key :yobel-debt-release/debtorEnrollmentId))
 
-  (relation :yobel-debt-release/releaseSettlementHasAuditWitness
+  (relation :yobel-debt-release/settlementWitnessedBy
     (:from :yobel-debt-release/ReleaseSettlement)
     (:to :yobel-debt-release/AuditWitness)
     (:foreign-key :yobel-debt-release/settlementId))
 
-  (relation :yobel-debt-release/riteDeclarationHasCouncilRatification
+  (cross-relation :yobel-debt-release/yobelDebtReleaseToRepositoryAnchor
     (:from :yobel-debt-release/RiteDeclaration)
-    (:to :yobel-debt-release/CouncilRatification)
-    (:foreign-key :yobel-debt-release/riteId))
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :yobel-debt-release/repositoryAnchorId))
+
+  (cross-relation :yobel-debt-release/yobelDebtReleaseToCanonicalParent
+    (:from :yobel-debt-release/RiteDeclaration)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :yobel-debt-release/canonicalTargetId))
 
   (action :yobel-debt-release/declare-rite
     (:target :yobel-debt-release/RiteDeclaration)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiate a new Shmita or Jubilee debt-release rite declaration with jurisdictional parameters."))
+    (:meaning "Creates a new RiteDeclaration record initiating a Shmita or Jubilee debt-release cycle for a specified jurisdiction and calendar year."))
 
   (action :yobel-debt-release/enroll-debtor
     (:target :yobel-debt-release/DebtorEnrollment)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a debtor for participation in a declared rite with EIP-712 consent signing."))
+    (:meaning "Registers a debtor for debt release under a declared rite, requiring EIP-712 signed consent and ERC-725 identity binding."))
 
   (action :yobel-debt-release/enroll-creditor
     (:target :yobel-debt-release/CreditorEnrollment)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a creditor with signed consent for debt release under the declared rite."))
+    (:meaning "Registers a creditor for participation in a debt-release rite, requiring EIP-712 signed consent and ERC-725 identity binding."))
 
   (action :yobel-debt-release/ratify-rite
     (:target :yobel-debt-release/CouncilRatification)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record Council ratification of a rite declaration, evaluating threshold and tax warnings."))
+    (:meaning "Records Council ratification of a rite declaration, validating that the minimum threshold of ratifying votes has been met."))
 
   (action :yobel-debt-release/settle-release
     (:target :yobel-debt-release/ReleaseSettlement)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Execute a debt-release settlement enforcing the one-way principal-reduction invariant."))
+    (:meaning "Executes a one-way principal reduction for an enrolled debtor under a ratified rite, anchoring the release on the YobelReleaseRegistry."))
 
   (action :yobel-debt-release/witness-settlement
     (:target :yobel-debt-release/AuditWitness)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record an immutable audit attestation for a completed release settlement."))
+    (:meaning "Creates an immutable audit witness record attesting to the integrity of a settlement, capturing the validation digest and execution-mode posture."))
 
 )

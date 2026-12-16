@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace enrollCreditor {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     consentSignature: {
       displayName: 'ConsentSignature';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    consentSignedAt: {
-      displayName: 'ConsentSignedAt';
+    consentWithdrawn: {
+      displayName: 'ConsentWithdrawn';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,14 +53,14 @@ export namespace enrollCreditor {
       nullable: false;
       type: 'boolean';
     };
-    eligibleByRiteType: {
-      displayName: 'EligibleByRiteType';
+    enrolledAt: {
+      displayName: 'EnrolledAt';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'timestamp';
     };
-    erc725IdentityHash: {
-      displayName: 'Erc725IdentityHash';
+    erc725Identity: {
+      displayName: 'Erc725Identity';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -69,6 +75,18 @@ export namespace enrollCreditor {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     riteId: {
@@ -92,12 +110,14 @@ export namespace enrollCreditor {
   };
 
   /**
-   * Register a creditor with signed consent for debt release under the declared rite.
+   * Registers a creditor for participation in a debt-release rite, requiring EIP-712 signed consent and ERC-725 identity binding.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly consentSignature: ActionParam.PrimitiveType<'string'>;
 
-    readonly consentSignedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly consentWithdrawn?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,13 +127,17 @@ export namespace enrollCreditor {
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly eligibleByRiteType?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly enrolledAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly erc725IdentityHash: ActionParam.PrimitiveType<'string'>;
+    readonly erc725Identity: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly riteId?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -125,7 +149,7 @@ export namespace enrollCreditor {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a creditor with signed consent for debt release under the declared rite.
+     * Registers a creditor for participation in a debt-release rite, requiring EIP-712 signed consent and ERC-725 identity binding.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: enrollCreditor.Params,
@@ -140,22 +164,25 @@ export namespace enrollCreditor {
 }
 
 /**
- * Register a creditor with signed consent for debt release under the declared rite.
+ * Registers a creditor for participation in a debt-release rite, requiring EIP-712 signed consent and ERC-725 identity binding.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} consentSignature
- * @param {ActionParam.PrimitiveType<"timestamp">} [consentSignedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [consentWithdrawn]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} creditorAddress
  * @param {ActionParam.PrimitiveType<"string">} creditorEnrollmentId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"boolean">} [eligibleByRiteType]
- * @param {ActionParam.PrimitiveType<"string">} erc725IdentityHash
+ * @param {ActionParam.PrimitiveType<"timestamp">} [enrolledAt]
+ * @param {ActionParam.PrimitiveType<"string">} erc725Identity
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} [riteId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace enrollCreditor {
 export interface enrollCreditor extends ActionDefinition<enrollCreditor.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'enrollCreditor';
-    description: 'Register a creditor with signed consent for debt release under the declared rite.';
+    description: 'Registers a creditor for participation in a debt-release rite, requiring EIP-712 signed consent and ERC-725 identity binding.';
     displayName: 'Enroll Creditor';
     modifiedEntities: {
       CreditorEnrollment: {

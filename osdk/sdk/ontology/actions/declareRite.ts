@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace declareRite {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    calendarYear: {
+      displayName: 'CalendarYear';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -20,7 +32,7 @@ export namespace declareRite {
     declaredAt: {
       displayName: 'DeclaredAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -41,23 +53,29 @@ export namespace declareRite {
       nullable: false;
       type: 'string';
     };
-    jurisdictionCode: {
-      displayName: 'JurisdictionCode';
+    jurisdiction: {
+      displayName: 'Jurisdiction';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    ratificationThresholdMet: {
-      displayName: 'RatificationThresholdMet';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     ratified: {
       displayName: 'Ratified';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     riteId: {
       displayName: 'RiteId';
@@ -86,12 +104,16 @@ export namespace declareRite {
   };
 
   /**
-   * Initiate a new Shmita or Jubilee debt-release rite declaration with jurisdictional parameters.
+   * Creates a new RiteDeclaration record initiating a Shmita or Jubilee debt-release cycle for a specified jurisdiction and calendar year.
    */
   export interface Params {
+    readonly calendarYear: ActionParam.PrimitiveType<'integer'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly declaredAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly declaredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,11 +121,13 @@ export namespace declareRite {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly jurisdictionCode: ActionParam.PrimitiveType<'string'>;
+    readonly jurisdiction: ActionParam.PrimitiveType<'string'>;
 
-    readonly ratificationThresholdMet?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly ratified?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly riteId: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +141,7 @@ export namespace declareRite {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiate a new Shmita or Jubilee debt-release rite declaration with jurisdictional parameters.
+     * Creates a new RiteDeclaration record initiating a Shmita or Jubilee debt-release cycle for a specified jurisdiction and calendar year.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: declareRite.Params,
@@ -132,20 +156,23 @@ export namespace declareRite {
 }
 
 /**
- * Initiate a new Shmita or Jubilee debt-release rite declaration with jurisdictional parameters.
+ * Creates a new RiteDeclaration record initiating a Shmita or Jubilee debt-release cycle for a specified jurisdiction and calendar year.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"integer">} calendarYear
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} declaredAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [declaredAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} jurisdictionCode
- * @param {ActionParam.PrimitiveType<"boolean">} [ratificationThresholdMet]
+ * @param {ActionParam.PrimitiveType<"string">} jurisdiction
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"boolean">} [ratified]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} riteId
  * @param {ActionParam.PrimitiveType<"string">} riteType
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -154,7 +181,7 @@ export namespace declareRite {
 export interface declareRite extends ActionDefinition<declareRite.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'declareRite';
-    description: 'Initiate a new Shmita or Jubilee debt-release rite declaration with jurisdictional parameters.';
+    description: 'Creates a new RiteDeclaration record initiating a Shmita or Jubilee debt-release cycle for a specified jurisdiction and calendar year.';
     displayName: 'Declare Rite';
     modifiedEntities: {
       RiteDeclaration: {

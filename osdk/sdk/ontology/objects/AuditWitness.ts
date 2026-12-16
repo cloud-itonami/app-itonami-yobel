@@ -17,48 +17,44 @@ import type {
 
 export namespace AuditWitness {
   export type PropertyKeys =
-    | 'attestationSignature'
-    | 'attestedAt'
-    | 'compliant'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'domainRef'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'settlementId'
+    | 'statusLabel'
     | 'updatedAt'
     | 'validationDigest'
-    | 'witnessAddress'
+    | 'witnessedAt'
     | 'witnessId';
 
   export interface Links {
-    readonly releaseSettlement: $SingleLinkAccessor<ReleaseSettlement>;
+    readonly settlement: $SingleLinkAccessor<ReleaseSettlement>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttestationSignature'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attestationSignature: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AttestedAt'
-     */
-    readonly attestedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Compliant'
-     */
-    readonly compliant: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DomainRef'
+     */
+    readonly domainRef: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +76,27 @@ export namespace AuditWitness {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'SettlementId'
      */
     readonly settlementId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StatusLabel'
+     */
+    readonly statusLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -98,9 +112,9 @@ export namespace AuditWitness {
     /**
      *   property status: active
      *
-     *   display name: 'WitnessAddress'
+     *   display name: 'WitnessedAt'
      */
-    readonly witnessAddress: $PropType['string'] | undefined;
+    readonly witnessedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface AuditWitness extends $ObjectTypeDefinition {
     strictProps: AuditWitness.StrictProps;
     requiredProps: 'witnessId';
     apiName: 'AuditWitness';
-    description: 'An immutable audit witness record attesting to the correctness and governance compliance of a release settlement.';
+    description: 'An immutable audit witness record attesting to the integrity of a rite lifecycle, capturing validation digests and execution-mode posture.';
     displayName: 'Audit Witness';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface AuditWitness extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      releaseSettlement: $ObjectMetadata.Link<ReleaseSettlement, false>;
+      settlement: $ObjectMetadata.Link<ReleaseSettlement, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'witnessId';
@@ -161,27 +175,21 @@ export interface AuditWitness extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AttestationSignature'
+       *   display name: 'CanonicalTargetId'
        */
-      attestationSignature: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AttestedAt'
-       */
-      attestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Compliant'
-       */
-      compliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DomainRef'
+       */
+      domainRef: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +211,27 @@ export interface AuditWitness extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SettlementId'
        */
       settlementId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StatusLabel'
+       */
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,9 +247,9 @@ export interface AuditWitness extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WitnessAddress'
+       *   display name: 'WitnessedAt'
        */
-      witnessAddress: $PropertyDef<'string', 'nullable', 'single'>;
+      witnessedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
