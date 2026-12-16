@@ -16,6 +16,8 @@ export {
   CouncilRatification,
   CreditorEnrollment,
   DebtorEnrollment,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   ReleaseSettlement,
   RiteDeclaration,
 } from './ontology/objects.js';

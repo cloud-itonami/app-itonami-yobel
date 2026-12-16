@@ -4,6 +4,8 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DebtorEnrollment } from './DebtorEnrollment.js';
 import type { CreditorEnrollment } from './CreditorEnrollment.js';
 import type { CouncilRatification } from './CouncilRatification.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,26 +21,43 @@ import type {
 
 export namespace RiteDeclaration {
   export type PropertyKeys =
+    | 'calendarYear'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'declaredAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jurisdictionCode'
-    | 'ratificationThresholdMet'
+    | 'jurisdiction'
+    | 'ontologyVerificationState'
     | 'ratified'
+    | 'repositoryAnchorId'
     | 'riteId'
     | 'riteType'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly creditorEnrollments: CreditorEnrollment.ObjectSet;
     readonly debtorEnrollments: DebtorEnrollment.ObjectSet;
     readonly ratifications: CouncilRatification.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CalendarYear'
+     */
+    readonly calendarYear: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,21 +91,27 @@ export namespace RiteDeclaration {
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionCode'
+     *   display name: 'Jurisdiction'
      */
-    readonly jurisdictionCode: $PropType['string'] | undefined;
+    readonly jurisdiction: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RatificationThresholdMet'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ratificationThresholdMet: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'Ratified'
      */
     readonly ratified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +166,7 @@ export interface RiteDeclaration extends $ObjectTypeDefinition {
     strictProps: RiteDeclaration.StrictProps;
     requiredProps: 'riteId';
     apiName: 'RiteDeclaration';
-    description: 'A formal declaration initiating a Shmita or Jubilee debt-release rite cycle, carrying jurisdictional and temporal parameters.';
+    description: 'A formal declaration initiating a Shmita or Jubilee debt-release rite cycle, binding jurisdiction and rite type to a specific calendar year.';
     displayName: 'Rite Declaration';
     icon: {
       type: 'blueprint';
@@ -150,20 +175,34 @@ export interface RiteDeclaration extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       creditorEnrollments: $ObjectMetadata.Link<CreditorEnrollment, true>;
       debtorEnrollments: $ObjectMetadata.Link<DebtorEnrollment, true>;
       ratifications: $ObjectMetadata.Link<CouncilRatification, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'riteId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CalendarYear'
+       */
+      calendarYear: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,21 +236,27 @@ export interface RiteDeclaration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionCode'
+       *   display name: 'Jurisdiction'
        */
-      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      jurisdiction: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RatificationThresholdMet'
+       *   display name: 'OntologyVerificationState'
        */
-      ratificationThresholdMet: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'Ratified'
        */
       ratified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

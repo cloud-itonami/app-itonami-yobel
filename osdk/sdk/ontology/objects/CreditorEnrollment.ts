@@ -17,25 +17,34 @@ import type {
 
 export namespace CreditorEnrollment {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'consentSignature'
-    | 'consentSignedAt'
+    | 'consentWithdrawn'
     | 'createdAt'
     | 'creditorAddress'
     | 'creditorEnrollmentId'
     | 'egressPermitted'
-    | 'eligibleByRiteType'
-    | 'erc725IdentityHash'
+    | 'enrolledAt'
+    | 'erc725Identity'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'riteId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly riteDeclaration: $SingleLinkAccessor<RiteDeclaration>;
+    readonly rites: $SingleLinkAccessor<RiteDeclaration>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,9 +54,9 @@ export namespace CreditorEnrollment {
     /**
      *   property status: active
      *
-     *   display name: 'ConsentSignedAt'
+     *   display name: 'ConsentWithdrawn'
      */
-    readonly consentSignedAt: $PropType['timestamp'] | undefined;
+    readonly consentWithdrawn: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -75,15 +84,15 @@ export namespace CreditorEnrollment {
     /**
      *   property status: active
      *
-     *   display name: 'EligibleByRiteType'
+     *   display name: 'EnrolledAt'
      */
-    readonly eligibleByRiteType: $PropType['boolean'] | undefined;
+    readonly enrolledAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Erc725IdentityHash'
+     *   display name: 'Erc725Identity'
      */
-    readonly erc725IdentityHash: $PropType['string'] | undefined;
+    readonly erc725Identity: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,6 +105,18 @@ export namespace CreditorEnrollment {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +165,7 @@ export interface CreditorEnrollment extends $ObjectTypeDefinition {
     strictProps: CreditorEnrollment.StrictProps;
     requiredProps: 'creditorEnrollmentId';
     apiName: 'CreditorEnrollment';
-    description: 'An enrollment record for a creditor consenting to debt release, with signed attestation and jurisdictional eligibility.';
+    description: 'An enrollment record for a creditor who has signed consent to participate in a debt-release rite.';
     displayName: 'Creditor Enrollment';
     icon: {
       type: 'blueprint';
@@ -153,18 +174,24 @@ export interface CreditorEnrollment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      riteDeclaration: $ObjectMetadata.Link<RiteDeclaration, false>;
+      rites: $ObjectMetadata.Link<RiteDeclaration, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'creditorEnrollmentId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,9 +201,9 @@ export interface CreditorEnrollment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConsentSignedAt'
+       *   display name: 'ConsentWithdrawn'
        */
-      consentSignedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      consentWithdrawn: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,15 +231,15 @@ export interface CreditorEnrollment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EligibleByRiteType'
+       *   display name: 'EnrolledAt'
        */
-      eligibleByRiteType: $PropertyDef<'boolean', 'nullable', 'single'>;
+      enrolledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Erc725IdentityHash'
+       *   display name: 'Erc725Identity'
        */
-      erc725IdentityHash: $PropertyDef<'string', 'nullable', 'single'>;
+      erc725Identity: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,6 +252,18 @@ export interface CreditorEnrollment extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

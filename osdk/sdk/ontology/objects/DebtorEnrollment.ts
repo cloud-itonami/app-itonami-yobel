@@ -18,32 +18,41 @@ import type {
 
 export namespace DebtorEnrollment {
   export type PropertyKeys =
-    | 'consentSigned'
+    | 'canonicalTargetId'
+    | 'consentSignature'
     | 'createdAt'
     | 'debtorAddress'
+    | 'debtorEnrollmentId'
     | 'egressPermitted'
     | 'enrolledAt'
-    | 'enrollmentId'
-    | 'erc725IdentityHash'
+    | 'erc725Identity'
     | 'executionMode'
     | 'governanceStatus'
-    | 'outstandingPrincipal'
+    | 'ontologyVerificationState'
+    | 'principalAmount'
+    | 'repositoryAnchorId'
     | 'riteId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly releaseSettlements: ReleaseSettlement.ObjectSet;
-    readonly riteDeclaration: $SingleLinkAccessor<RiteDeclaration>;
+    readonly rites: $SingleLinkAccessor<RiteDeclaration>;
+    readonly settlements: ReleaseSettlement.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConsentSigned'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly consentSigned: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConsentSignature'
+     */
+    readonly consentSignature: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,6 +68,12 @@ export namespace DebtorEnrollment {
     /**
      *   property status: active
      *
+     *   display name: 'DebtorEnrollmentId'
+     */
+    readonly debtorEnrollmentId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
@@ -71,15 +86,9 @@ export namespace DebtorEnrollment {
     /**
      *   property status: active
      *
-     *   display name: 'EnrollmentId'
+     *   display name: 'Erc725Identity'
      */
-    readonly enrollmentId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'Erc725IdentityHash'
-     */
-    readonly erc725IdentityHash: $PropType['string'] | undefined;
+    readonly erc725Identity: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,9 +104,21 @@ export namespace DebtorEnrollment {
     /**
      *   property status: active
      *
-     *   display name: 'OutstandingPrincipal'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly outstandingPrincipal: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PrincipalAmount'
+     */
+    readonly principalAmount: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,16 +158,16 @@ export interface DebtorEnrollment extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'DebtorEnrollment';
-  primaryKeyApiName: 'enrollmentId';
+  primaryKeyApiName: 'debtorEnrollmentId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: DebtorEnrollment.ObjectSet;
     props: DebtorEnrollment.Props;
     linksType: DebtorEnrollment.Links;
     strictProps: DebtorEnrollment.StrictProps;
-    requiredProps: 'enrollmentId';
+    requiredProps: 'debtorEnrollmentId';
     apiName: 'DebtorEnrollment';
-    description: 'An enrollment record for a debtor participating in a debt-release rite, capturing identity and outstanding obligation state.';
+    description: 'An enrollment record for a debtor seeking debt release under a declared rite, carrying signed consent and principal-reduction eligibility.';
     displayName: 'Debtor Enrollment';
     icon: {
       type: 'blueprint';
@@ -155,25 +176,31 @@ export interface DebtorEnrollment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      releaseSettlements: $ObjectMetadata.Link<ReleaseSettlement, true>;
-      riteDeclaration: $ObjectMetadata.Link<RiteDeclaration, false>;
+      rites: $ObjectMetadata.Link<RiteDeclaration, false>;
+      settlements: $ObjectMetadata.Link<ReleaseSettlement, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'enrollmentId';
+    primaryKeyApiName: 'debtorEnrollmentId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConsentSigned'
+       *   display name: 'CanonicalTargetId'
        */
-      consentSigned: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConsentSignature'
+       */
+      consentSignature: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,6 +216,12 @@ export interface DebtorEnrollment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DebtorEnrollmentId'
+       */
+      debtorEnrollmentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
@@ -201,15 +234,9 @@ export interface DebtorEnrollment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnrollmentId'
+       *   display name: 'Erc725Identity'
        */
-      enrollmentId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Erc725IdentityHash'
-       */
-      erc725IdentityHash: $PropertyDef<'string', 'nullable', 'single'>;
+      erc725Identity: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,9 +252,21 @@ export interface DebtorEnrollment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OutstandingPrincipal'
+       *   display name: 'OntologyVerificationState'
        */
-      outstandingPrincipal: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PrincipalAmount'
+       */
+      principalAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,7 +288,7 @@ export interface DebtorEnrollment extends $ObjectTypeDefinition {
     };
     rid: 'ri.DebtorEnrollment';
     status: 'ACTIVE';
-    titleProperty: 'enrollmentId';
+    titleProperty: 'debtorEnrollmentId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +298,7 @@ export const DebtorEnrollment = {
   type: 'object',
   apiName: 'DebtorEnrollment',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'enrollmentId',
+  primaryKeyApiName: 'debtorEnrollmentId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.DebtorEnrollment',

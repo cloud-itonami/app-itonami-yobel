@@ -11,22 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace settleRelease {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    creditorEnrollmentId: {
-      displayName: 'CreditorEnrollmentId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     debtorEnrollmentId: {
       displayName: 'DebtorEnrollmentId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     egressPermitted: {
@@ -34,12 +34,6 @@ export namespace settleRelease {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    enrollmentId: {
-      displayName: 'EnrollmentId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,28 +47,40 @@ export namespace settleRelease {
       nullable: false;
       type: 'string';
     };
-    onChainTxHash: {
-      displayName: 'OnChainTxHash';
+    irreversible: {
+      displayName: 'Irreversible';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    principalReduced: {
-      displayName: 'PrincipalReduced';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    riteId: {
-      displayName: 'RiteId';
+    reducedPrincipal: {
+      displayName: 'ReducedPrincipal';
       multiplicity: false;
       nullable: false;
+      type: 'double';
+    };
+    registryTxHash: {
+      displayName: 'RegistryTxHash';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     settledAt: {
       displayName: 'SettledAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     settlementId: {
@@ -98,30 +104,32 @@ export namespace settleRelease {
   };
 
   /**
-   * Execute a debt-release settlement enforcing the one-way principal-reduction invariant.
+   * Executes a one-way principal reduction for an enrolled debtor under a ratified rite, anchoring the release on the YobelReleaseRegistry.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly creditorEnrollmentId: ActionParam.PrimitiveType<'string'>;
-
-    readonly debtorEnrollmentId: ActionParam.PrimitiveType<'string'>;
+    readonly debtorEnrollmentId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly enrollmentId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly onChainTxHash?: ActionParam.PrimitiveType<'string'> | null;
+    readonly irreversible?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly principalReduced?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly riteId: ActionParam.PrimitiveType<'string'>;
+    readonly reducedPrincipal: ActionParam.PrimitiveType<'double'>;
 
-    readonly settledAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly registryTxHash: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly settledAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly settlementId: ActionParam.PrimitiveType<'string'>;
 
@@ -133,7 +141,7 @@ export namespace settleRelease {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Execute a debt-release settlement enforcing the one-way principal-reduction invariant.
+     * Executes a one-way principal reduction for an enrolled debtor under a ratified rite, anchoring the release on the YobelReleaseRegistry.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: settleRelease.Params,
@@ -148,23 +156,24 @@ export namespace settleRelease {
 }
 
 /**
- * Execute a debt-release settlement enforcing the one-way principal-reduction invariant.
+ * Executes a one-way principal reduction for an enrolled debtor under a ratified rite, anchoring the release on the YobelReleaseRegistry.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} creditorEnrollmentId
- * @param {ActionParam.PrimitiveType<"string">} debtorEnrollmentId
+ * @param {ActionParam.PrimitiveType<"string">} [debtorEnrollmentId]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [enrollmentId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [onChainTxHash]
- * @param {ActionParam.PrimitiveType<"double">} [principalReduced]
- * @param {ActionParam.PrimitiveType<"string">} riteId
- * @param {ActionParam.PrimitiveType<"timestamp">} [settledAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [irreversible]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} reducedPrincipal
+ * @param {ActionParam.PrimitiveType<"string">} registryTxHash
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} settledAt
  * @param {ActionParam.PrimitiveType<"string">} settlementId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -172,7 +181,7 @@ export namespace settleRelease {
 export interface settleRelease extends ActionDefinition<settleRelease.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'settleRelease';
-    description: 'Execute a debt-release settlement enforcing the one-way principal-reduction invariant.';
+    description: 'Executes a one-way principal reduction for an enrolled debtor under a ratified rite, anchoring the release on the YobelReleaseRegistry.';
     displayName: 'Settle Release';
     modifiedEntities: {
       ReleaseSettlement: {

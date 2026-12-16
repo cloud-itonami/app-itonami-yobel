@@ -17,24 +17,33 @@ import type {
 
 export namespace CouncilRatification {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'ratificationId'
     | 'ratifiedAt'
     | 'ratifyingMembers'
-    | 'requiredThreshold'
+    | 'repositoryAnchorId'
     | 'riteId'
-    | 'taxWarningIssued'
+    | 'ritesCount'
+    | 'thresholdMet'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly riteDeclaration: $SingleLinkAccessor<RiteDeclaration>;
+    readonly rites: $SingleLinkAccessor<RiteDeclaration>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,6 +71,12 @@ export namespace CouncilRatification {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RatificationId'
      */
     readonly ratificationId: $PropType['string'];
@@ -80,9 +95,9 @@ export namespace CouncilRatification {
     /**
      *   property status: active
      *
-     *   display name: 'RequiredThreshold'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requiredThreshold: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +107,15 @@ export namespace CouncilRatification {
     /**
      *   property status: active
      *
-     *   display name: 'TaxWarningIssued'
+     *   display name: 'RitesCount'
      */
-    readonly taxWarningIssued: $PropType['boolean'] | undefined;
+    readonly ritesCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ThresholdMet'
+     */
+    readonly thresholdMet: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface CouncilRatification extends $ObjectTypeDefinition {
     strictProps: CouncilRatification.StrictProps;
     requiredProps: 'ratificationId';
     apiName: 'CouncilRatification';
-    description: 'A governance record capturing Council ratification of a rite declaration, including threshold evaluation and jurisdictional tax warnings.';
+    description: 'A governance record capturing Council ratification of a rite declaration, including threshold validation and jurisdictional eligibility.';
     displayName: 'Council Ratification';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface CouncilRatification extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      riteDeclaration: $ObjectMetadata.Link<RiteDeclaration, false>;
+      rites: $ObjectMetadata.Link<RiteDeclaration, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'ratificationId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,6 +212,12 @@ export interface CouncilRatification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RatificationId'
        */
       ratificationId: $PropertyDef<'string', 'non-nullable', 'single'>;
@@ -203,9 +236,9 @@ export interface CouncilRatification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RequiredThreshold'
+       *   display name: 'RepositoryAnchorId'
        */
-      requiredThreshold: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +248,15 @@ export interface CouncilRatification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TaxWarningIssued'
+       *   display name: 'RitesCount'
        */
-      taxWarningIssued: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ritesCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ThresholdMet'
+       */
+      thresholdMet: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

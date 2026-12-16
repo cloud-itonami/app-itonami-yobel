@@ -18,39 +18,40 @@ import type {
 
 export namespace ReleaseSettlement {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'creditorEnrollmentId'
     | 'debtorEnrollmentId'
     | 'egressPermitted'
-    | 'enrollmentId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'onChainTxHash'
-    | 'principalReduced'
-    | 'riteId'
+    | 'irreversible'
+    | 'ontologyVerificationState'
+    | 'reducedPrincipal'
+    | 'registryTxHash'
+    | 'repositoryAnchorId'
     | 'settledAt'
     | 'settlementId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly auditWitnesses: AuditWitness.ObjectSet;
-    readonly debtorEnrollment: $SingleLinkAccessor<DebtorEnrollment>;
+    readonly debtor: $SingleLinkAccessor<DebtorEnrollment>;
+    readonly witnesses: AuditWitness.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CreditorEnrollmentId'
+     *   display name: 'CreatedAt'
      */
-    readonly creditorEnrollmentId: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -66,12 +67,6 @@ export namespace ReleaseSettlement {
     /**
      *   property status: active
      *
-     *   display name: 'EnrollmentId'
-     */
-    readonly enrollmentId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -84,21 +79,33 @@ export namespace ReleaseSettlement {
     /**
      *   property status: active
      *
-     *   display name: 'OnChainTxHash'
+     *   display name: 'Irreversible'
      */
-    readonly onChainTxHash: $PropType['string'] | undefined;
+    readonly irreversible: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PrincipalReduced'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly principalReduced: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiteId'
+     *   display name: 'ReducedPrincipal'
      */
-    readonly riteId: $PropType['string'] | undefined;
+    readonly reducedPrincipal: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistryTxHash'
+     */
+    readonly registryTxHash: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -153,7 +160,7 @@ export interface ReleaseSettlement extends $ObjectTypeDefinition {
     strictProps: ReleaseSettlement.StrictProps;
     requiredProps: 'settlementId';
     apiName: 'ReleaseSettlement';
-    description: 'A settlement record capturing the outcome of a debt-release event, enforcing the one-way principal-reduction invariant.';
+    description: 'A settlement record executing the one-way principal reduction for a debtor under a ratified rite, with on-chain registry anchoring.';
     displayName: 'Release Settlement';
     icon: {
       type: 'blueprint';
@@ -162,14 +169,14 @@ export interface ReleaseSettlement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditWitnesses: $ObjectMetadata.Link<AuditWitness, true>;
-      debtorEnrollment: $ObjectMetadata.Link<DebtorEnrollment, false>;
+      debtor: $ObjectMetadata.Link<DebtorEnrollment, false>;
+      witnesses: $ObjectMetadata.Link<AuditWitness, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'settlementId';
@@ -178,15 +185,15 @@ export interface ReleaseSettlement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CreditorEnrollmentId'
+       *   display name: 'CreatedAt'
        */
-      creditorEnrollmentId: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,12 +209,6 @@ export interface ReleaseSettlement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnrollmentId'
-       */
-      enrollmentId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -220,21 +221,33 @@ export interface ReleaseSettlement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OnChainTxHash'
+       *   display name: 'Irreversible'
        */
-      onChainTxHash: $PropertyDef<'string', 'nullable', 'single'>;
+      irreversible: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PrincipalReduced'
+       *   display name: 'OntologyVerificationState'
        */
-      principalReduced: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiteId'
+       *   display name: 'ReducedPrincipal'
        */
-      riteId: $PropertyDef<'string', 'nullable', 'single'>;
+      reducedPrincipal: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistryTxHash'
+       */
+      registryTxHash: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

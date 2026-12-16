@@ -1,0 +1,84 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-yobel
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.yobeldebtrelease.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-yobel")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 12)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 4567)
+    (:md/sha256 "373fc9de9270e9fc98add004888f4f3e60cb04d302ace9dfee57b5432e797fb5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 975)
+    (:md/sha256 "81001113d7dce3a917a8e8696187a4d2e209db9c868b41ec26f19dbac5a5bda8"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/BPMN_INTEGRATION.md")
+    (:md/role :doc)
+    (:md/bytes 6886)
+    (:md/sha256 "e5b045df5d16ebfce4292c162b4c9f6c4023f43a3683c926ace5df77820f2e1f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/cells/audit_witness/README.md")
+    (:md/role :readme)
+    (:md/bytes 4055)
+    (:md/sha256 "74cdb9d882e99e3bc7a8fcb4a3bd07da902f60f62b675545391778ef47cbbd5a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/cells/creditor_enrollment/README.md")
+    (:md/role :readme)
+    (:md/bytes 3764)
+    (:md/sha256 "37a8b5bc5bea771cb731ff0f8e9f3199d1ae18d4c5fa7a6e5568fa0b20ed19cf"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "docs/cells/debtor_enrollment/README.md")
+    (:md/role :readme)
+    (:md/bytes 3505)
+    (:md/sha256 "509fa75c12ce072d1da1330283052087a6e45e5497a17375d41571a1f5949dfc"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "docs/cells/release_settlement/README.md")
+    (:md/role :readme)
+    (:md/bytes 4700)
+    (:md/sha256 "3d5e015431b0d85a8295a5e0d28f3028604bb4bfc6cbe5446c5b3340769c7ef8"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "docs/cells/rite_declaration/README.md")
+    (:md/role :readme)
+    (:md/bytes 3676)
+    (:md/sha256 "273779bee21e74a2be06796d2e50858a2a3fcfc2d47c681f49a9dcc11d72d790"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "docs/decisions/council-ratification-threshold.md")
+    (:md/role :doc)
+    (:md/bytes 3537)
+    (:md/sha256 "db3b6c5afa6d9849ecacd3a44805d4dc05311d40544c235246467215a30a809a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-10
+    (:md/path "docs/decisions/eligibility-by-rite-type.md")
+    (:md/role :doc)
+    (:md/bytes 6529)
+    (:md/sha256 "5c2398bb8f0e234d2a771ce58885bda0cfb26036dbdead1a2f5fb2ba6a6102ad"))
+
+  (instance :gov/DocumentationArtifact :md/doc-11
+    (:md/path "docs/decisions/tax-warning-by-jurisdiction.md")
+    (:md/role :doc)
+    (:md/bytes 4851)
+    (:md/sha256 "5e748fffcac04e31f72fe2f7d85e613077f44c1ae150da4cc5b5cf8c31376e94"))
+
+  (instance :gov/DocumentationArtifact :md/doc-12
+    (:md/path "wire/fixtures/shmita_5786/README.md")
+    (:md/role :readme)
+    (:md/bytes 2189)
+    (:md/sha256 "7fae0d01d4d88b9cb7129f31bb19fe435c1d7aef780be1b20e5fe555d7130f37"))
+
+)
